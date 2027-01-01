@@ -1,10 +1,8 @@
-<p align="center"><img src="art/gobal-icon.svg" width="120" alt="GoBal 狗宝"></p>
+<p align="center"><img src="art/gobal-icon.svg" width="104" alt="WideHarnessGO"></p>
 
-<h1 align="center">GoBal（狗宝）</h1>
+<h1 align="center">WideHarnessGO</h1>
 
-<p align="center">
-  免 root 的安卓手机 GUI Agent：说一句话，它替你在手机上把事办完。
-</p>
+<p align="center">在自己的 Android 手机上用对话操作应用，录制常用步骤，也可以通过 MCP 连接电脑。</p>
 
 <p align="center">
   <a href="https://github.com/4ward2/WideHarnessGO/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/4ward2/WideHarnessGO/actions/workflows/ci.yml/badge.svg"></a>
@@ -12,9 +10,55 @@
   <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3ddc84">
 </p>
 
-<p align="center"><b>中文</b> · <a href="#english">English</a></p>
+<p align="center">
+  <a href="https://github.com/4ward2/WideHarnessGO/releases/tag/v0.1.0"><b>下载 v0.1.0</b></a> ·
+  <a href="README.zh-CN.md">中文使用指南</a> ·
+  <a href="#english">English</a> ·
+  <a href="https://github.com/4ward2/WideHarnessGO/issues">问题反馈</a>
+</p>
 
----
+## 下载安装
+
+WideHarnessGO 原名 GoBal。v0.1.0 支持 **Android 10 及以上版本**，基本操作无需 root。安装后，在简体中文系统中找「狗宝」，其他语言下找「GoBal」。
+
+| 手机环境 | 下载已签名的 APK |
+| --- | --- |
+| 没有 Google Play 服务，或不需要 Google 定位 | [FOSS 版（约 201 MiB）](https://github.com/4ward2/WideHarnessGO/releases/download/v0.1.0/WideHarnessGO-v0.1.0-foss-release.apk) |
+| 已安装 Google Play 服务，需要 Google 定位或地理围栏 | [GMS 版（约 202 MiB）](https://github.com/4ward2/WideHarnessGO/releases/download/v0.1.0/WideHarnessGO-v0.1.0-gms-release.apk) |
+
+在手机上下载其中一个 APK，打开文件并按系统提示安装。两个版本使用同一包名，不能并排安装。可用 [SHA-256 校验文件](https://github.com/4ward2/WideHarnessGO/releases/download/v0.1.0/SHA256SUMS.txt) 核对下载内容。
+
+> 如果安装时提示签名冲突，请先检查是否已安装上游 Android Remote Control MCP 或其他来源的同包名版本。它们可能使用不同签名。卸载前请先备份数据，并单独保存需要的服务商配置。
+
+## 第一次使用
+
+1. **添加模型。** 打开应用，点「去添加」→「在线服务商」→「添加服务商」。选择接口格式，填入服务地址和密钥，输入模型 ID 或点「拉取模型列表」，然后保存。
+2. **为联系人选模型。** 长按聊天页顶部的头像或标题，切换到「进阶模式」。点头像打开侧栏，再点顶部的当前联系人，在「对话模型」中选择刚添加的模型并保存。
+3. **允许操作手机。** 在引导中点「去开启」，按系统提示启用此应用的无障碍服务。只授权本次任务需要的应用和权限。截图功能需要 Android 11 或更高版本。
+4. **试一次简单操作。** 在聊天框里输入「打开系统设置，告诉我现在显示的页面标题」，再对照手机屏幕核对结果。
+
+## 用 MCP 连接电脑
+
+只需要电脑上的 MCP 客户端操作手机时，可以直接配置 MCP 服务，无需给手机端的聊天助手配置模型。
+
+1. 长按聊天页顶部头像或标题进入「进阶模式」，点头像打开侧栏，进入「设置」→「其他」→「关于」。
+2. 连点**应用版本号 7 次**，直到出现「已进入开发者模式」。这是应用内的设置。
+3. 回到「设置」→「服务与连接」→「服务状态」，在「MCP 服务」旁点「启动」。在「连接信息」中查看地址和令牌。
+4. 电脑和手机各自有独立的 `127.0.0.1`。使用默认端口时，可通过 USB 连接已开启 USB 调试的手机，在手机上授权这台电脑，然后在电脑上运行以下命令。
+
+```sh
+adb forward tcp:8080 tcp:8080
+```
+
+在支持 Streamable HTTP 的 MCP 客户端中添加 `http://127.0.0.1:8080/mcp`，用应用提供的 Bearer 令牌认证。连接后先试「读取当前屏幕」。如果自定义了手机端端口，请同步修改转发命令中的第二个端口。
+
+用完后在手机上停止服务，并在电脑上运行 `adb forward --remove tcp:8080`。请勿把令牌贴到聊天记录、截图或公开仓库。
+
+## v0.1.0 的功能范围
+
+- 这两个 APK 已包含中英文 OCR 数据。使用本地语音识别或语音合成时，需要另行下载相应模型。
+- 这两个 APK 未包含 `libllama-server-exec.so` 和 `libadbpairing.so`，无法直接运行本地 GGUF 模型或使用应用内无线 ADB 配对。可以使用在线模型和上面的 USB 转发方式。
+- 选择在线模型时，服务商会收到用于处理请求的内容。屏幕文字和截图可能包含隐私，请按需授权。涉及登录、付款、验证码等操作时，请本人核对并处理。
 
 ## 为什么做狗宝
 
@@ -22,7 +66,7 @@
 
 - **跑在你自己的手机上。** 不需要电脑、不需要 ADB 连线，也不需要把任务交给云端虚拟机；它直接操作你手机里的真实 App，包括只在国内提供的 App。
 - **面向各年龄群体，尤其照顾不会用手机的人。** 中老年人、不识字的用户只要开口说话，狗宝就能替他们点按、输入、跑完流程；熟练的人也能把重复操作交给它。
-- **模型由你决定。** 可以接任意云端大模型，也可以把模型下载到手机里完全离线运行。
+- **模型由你决定。** 可以使用预设服务商或自己配置兼容的 API。
 - **私密信息不交给 AI。** 电话、地址等存在加密保险箱，Agent 只看到占位符；付款、验证码、登录始终由本人完成。
 - **完全开源。** MIT 许可，代码、数据流和权限都可以审计。
 
@@ -38,9 +82,9 @@
 - 也可以**人工录制**：在手机上演示一遍，狗宝记下每一步，之后可以回放、修改、拼接编排。
 - 回放时按**多种规则匹配**目标：文字、OCR 识别结果、图像特征、屏幕签名，界面小改版也能找到对的按钮。
 
-**模型：端侧和云端都能用**
+**模型服务**
 - 云端预置 OpenAI、Anthropic、DeepSeek、Gemini、通义千问、智谱、Kimi、硅基流动、OpenRouter，也可以填任意 OpenAI 兼容接口。
-- 端侧内嵌 llama.cpp，可在手机上直接下载、运行 GGUF 模型，完全离线工作。
+- 源码保留了对接 llama.cpp 的接口，本地推理需要额外的原生程序。
 
 **对话、语音与记忆**
 - 手机端自带对话界面，会话本地保存，可编辑、导出、带附件。
@@ -53,13 +97,13 @@
 
 **不依赖大模型的规则助手**
 
-这些功能完全按固定规则在手机上运行，不调用任何大模型，数据不出手机：
+以下功能使用本地规则或专用语音模型。
 
 - **一句话存入私密信息**：说或输入「手机号 幺三八 一二三四 五六七八」「我的身份证号是……」，狗宝用关键词词典判断是哪一项、用口语数字规则读出号码（支持中文数字、“幺”、中英文和印地语），再做格式校验（手机号长度、身份证校验位等），给你看一眼确认后再加密保存。
 - **一句话配置模型**：从一句话里按 API Key 的格式认出密钥和对应的服务商，弹出确认卡片补全其余设置。
 - **验证码自动填入**：从短信和通知里按规则提取验证码，自动跳过有效期、金额、日期和“尾号 1234”这类干扰数字，填进当前的验证码输入框，单格输入框也能逐位填写。
 - **开屏广告跳过**：App 启动后的几秒内自动找到并点掉“跳过”按钮。
-- **本地语音识别**：内置 sherpa-onnx 中文流式识别模型（约 25 MB，下载一次），之后无需联网，也不依赖手机厂商的识别服务。
+- **本地语音识别**：使用 sherpa-onnx 中文流式识别模型（约 25 MB，下载一次），之后无需联网，也不依赖手机厂商的识别服务。
 
 **和电脑上的 Agent 联动**
 - 狗宝同时是一个 **MCP 服务**：电脑上的 Claude Code、Codex 等可以通过 MCP 直接操控这台手机。
@@ -69,13 +113,15 @@
 **个性化**
 - 角色卡：给狗宝换个性格和说话风格。
 
-## 和同类产品比较
+<details>
+<summary>同类产品对比（2026 年 10 月）</summary>
+
 
 下表依据各项目 2026 年 10 月的公开资料整理，如有出入以各项目官方说明为准。“未说明”表示官方资料没有提到。
 
 | 产品 | 形态与开源 | 在哪里执行 | 模型 | 手机端离线 | 私密信息 | 操作复用 |
 |---|---|---|---|---|---|---|
-| **狗宝 GoBal** | 手机 App，MIT | 手机本机，免 root，读无障碍树操作真实 App，不需要电脑 | 9 家云端预置、任意 OpenAI 兼容接口、端侧 GGUF | 支持（llama.cpp） | Keystore 加密保险箱，Agent 只见占位符；本地规则决定能否填写，写入需审批；私密信息可用纯规则录入，不经模型 | 成功操作自动固化为脚本；可人工录制、回放、编排；多规则匹配 |
+| **WideHarnessGO（狗宝）** | 手机 App，MIT | 手机本机，免 root，读无障碍树操作真实 App，不需要电脑 | 多家云端预设及 OpenAI 兼容接口 | v0.1.0 安装包未附带 GGUF 推理程序 | Keystore 加密保险箱，Agent 只见占位符；本地规则决定能否填写，写入需审批；私密信息可用纯规则录入，不经模型 | 成功操作自动固化为脚本；可人工录制、回放、编排；多规则匹配 |
 | [豆包手机](https://tech.ifeng.com/c/8xDQi6fLfER) | 系统级助手，闭源 | 预装于努比亚 M153、NaviX Ultra，系统级权限 | 豆包自有 | 未说明 | 第三方 App 可按 SAEP 协议拒绝被操作，据报道微信、QQ、淘宝、支付宝、美团等在拒绝名单 | 未说明 |
 | [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse) | 云端个人智能体，闭源 | 云端安全虚拟机里的浏览器；手机 App 只是入口，仅限美国 | Meta 自有 | 不支持 | 称 Agent 看不到密码和支付信息，一次性卡号付款 | 未说明 |
 | [nanoMuse](https://github.com/nano-muse/nanoMuse)（浙江大学） | 多端个人智能体，GPL-3.0 | 手机本机运行 Agent，优先用 API 和技能，屏幕操作为最后手段，逐步截屏；跨设备同步需中继 | 任意 OpenAI 兼容接口（约 25 家） | 未提供 | 审批守门与数据流向追踪；密码、验证码由本人输入 | 支持技能；操作轨迹可回看，不能回放 |
@@ -86,17 +132,19 @@
 
 狗宝的定位，是把“能办事的 Agent”直接装进每个人自己的手机：不挑机型，不依赖电脑和云端虚拟机，也不绑定某一家的模型。和所有通过屏幕或无障碍操作 App 的方案一样，个别 App 可能会限制自动化操作，这类步骤狗宝会交还给你本人完成。
 
+</details>
+
 ## 架构一览
 
 ```mermaid
 flowchart LR
-  subgraph Phone["手机：GoBal App"]
+  subgraph Phone["手机上的 WideHarnessGO"]
     UI["对话 / 语音界面"] --> Agent["Agent<br/>任务树 · 守卫"]
     Agent --> A11y["无障碍操作 · 截图"]
     Agent <--> Scripts["脚本库<br/>录制 · 回放 · 编排 · 多规则匹配"]
     Agent --> Router["模型路由"]
     Router --> Cloud["云端 API"]
-    Router --> Local["端侧 llama.cpp（GGUF）"]
+    Router --> Local["端侧 llama.cpp（需另配）"]
     Agent <--> Vault["隐私保险箱<br/>加密 · 占位脱敏 · 使用审批"]
     MCP["MCP 服务"] --> A11y
     Paseo["Paseo 端到端加密客户端"]
@@ -105,38 +153,21 @@ flowchart LR
   Paseo <--> Relay["Paseo 中继"] <--> Daemon["电脑上的 Paseo daemon"]
 ```
 
-## 快速开始
+## 从源码构建
 
-### 安装
-
-正式安装包会发布在 [Releases](https://github.com/4ward2/WideHarnessGO/releases)。在那之前，请按下面的步骤从源码构建。
-
-系统要求：Android 10（API 29）及以上。
-
-### 从源码构建
+在 Linux 上准备 JDK 17、Android SDK 36、Android NDK、Make、Go、Rust、Maven 和 Python 3，设置 `JAVA_HOME` 与 `ANDROID_HOME`。首次构建需要联网下载依赖、语音运行库和 DB-IP 数据。
 
 ```bash
 git clone --recurse-submodules https://github.com/4ward2/WideHarnessGO.git
 cd WideHarnessGO
-python scripts/fetch_sherpa_onnx.py   # 下载并校验固定版本的语音运行时
-./gradlew assembleDebug
+python3 scripts/fetch_sherpa_onnx.py
+rustup target add aarch64-linux-android x86_64-linux-android
+make build-foss
 ```
 
-- 需要 **JDK 17** 和 Android SDK；隧道相关的原生依赖见 [CONTRIBUTING.md](CONTRIBUTING.md)。
-- 中英文 OCR 数据已经包含在仓库里。所有第三方组件的来源、SHA-256 和许可证见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
-- 无线 ADB 配对还需要 `libadbpairing.so`，用 [scripts/build-adb-pairing.sh](scripts/build-adb-pairing.sh) 配合 Android NDK 构建；生成的 JNI 库不进仓库。
-- 签名请使用你自己的 keystore，模板见 `keystore.properties.example`。
-
-### 第一次使用
-
-1. 打开狗宝，按提示开启**无障碍服务**和**屏幕截取**权限（每项权限的用途见 [docs/PERMISSIONS.md](docs/PERMISSIONS.md)）。
-2. 在设置里选择模型：填入任一云端服务的 API Key，或者下载一个端侧 GGUF 模型。
-3. 在对话框里说出你的需求，比如“帮我看看今天的快递到哪了”。
-
-### 让电脑上的 Agent 控制手机
-
-- **MCP**：在狗宝里打开 MCP 服务，把显示的地址和令牌填进 Claude Code / Codex 的 MCP 配置。工具清单见 [docs/MCP_TOOLS.md](docs/MCP_TOOLS.md)。
-- **Paseo**：在电脑上运行 Paseo，用狗宝扫描配对二维码，即可通过加密中继互联。
+- `make build-foss` 构建 FOSS 调试包，`make build` 构建 GMS 调试包。两者都会先编译隧道依赖。
+- `make build-release` 生成两种发布包。自行分发前需用自己的密钥签名，配置模板见 [keystore.properties.example](keystore.properties.example)。
+- 如需应用内无线 ADB 配对，请参照 [scripts/build-adb-pairing.sh](scripts/build-adb-pairing.sh) 单独构建配对库。
 
 ## 本地安全与隐私
 
@@ -159,7 +190,7 @@ python scripts/fetch_sherpa_onnx.py   # 下载并校验固定版本的语音运�
 **行为边界**
 - 每个 App 可以设为“总是允许”“从不”或“每次询问”，狗宝只在你允许的 App 里工作。
 - 付款下单、验证码和登录由你本人完成，狗宝不会代劳。
-- 手机上的内置服务只监听本机回环地址（127.0.0.1）。通过 MCP 交给电脑端 Agent 的屏幕内容会附带“不可信内容”警告，降低提示词注入的风险。
+- MCP 服务默认监听本机回环地址（127.0.0.1），修改监听地址或启用隧道会改变设备的可访问范围。通过 MCP 交给电脑端 Agent 的屏幕内容会附带“不可信内容”警告，降低提示词注入的风险。
 
 **你需要知道的**
 - 签名密钥、开发日志、聊天截图和任何个人凭据都不包含在本仓库中；模型服务的 API Key 请在 App 里自行配置。
@@ -173,13 +204,13 @@ python scripts/fetch_sherpa_onnx.py   # 下载并校验固定版本的语音运�
 
 ## 项目状态
 
-狗宝处于早期开发阶段（0.1），接口和界面仍会调整。欢迎在 [Issues](https://github.com/4ward2/WideHarnessGO/issues) 反馈问题和想法。
+WideHarnessGO 处于早期开发阶段（0.1），接口和界面仍会调整。欢迎在 [Issues](https://github.com/4ward2/WideHarnessGO/issues) 反馈问题和想法。
 
 ## 来源与许可
 
-狗宝以 MIT 许可发布，见 [LICENSE.md](LICENSE.md)。
+WideHarnessGO 以 MIT 许可发布，见 [LICENSE.md](LICENSE.md)。
 
-狗宝的 MCP 服务端和无障碍控制底层源自 Daniele Salvatore Albano 的 [Android Remote Control MCP](https://github.com/danielealbano/android-remote-control-mcp)（MIT），其版权声明保留在 LICENSE.md 中。在此基础上，狗宝新增了手机端对话与 Agent、任务树与脚本系统、端侧模型、语音、隐私保险箱、Paseo 加密互联等功能。其余第三方组件见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
+狗宝的 MCP 服务端和无障碍控制底层源自 Daniele Salvatore Albano 的 [Android Remote Control MCP](https://github.com/danielealbano/android-remote-control-mcp)，原版权声明保留在 LICENSE.md 中。在此基础上，狗宝新增了手机端对话与 Agent、任务树与脚本系统、端侧模型、语音、隐私保险箱、Paseo 加密互联等功能。其余第三方组件见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
 
 本软件按“现状”提供，不附带任何担保。使用者需自行确保使用方式符合法律法规和相关平台的规定。
 
@@ -189,16 +220,18 @@ python scripts/fetch_sherpa_onnx.py   # 下载并校验固定版本的语音运�
 
 ## English
 
-**GoBal (狗宝)** aims at what [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse) does, getting things done for you from one sentence, but it runs on your own phone, is open source (MIT), works with any model including fully offline ones, and is designed first for people who struggle with smartphones. It reads the accessibility tree and taps, types and swipes like a person in any real app, with no PC, ADB or cloud VM required.
+**WideHarnessGO** (formerly GoBal, 狗宝) aims at what [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse) does, getting things done for you from one sentence, but it runs on your own phone, is open source (MIT), supports multiple model providers, and is designed first for people who struggle with smartphones. It reads the accessibility tree and taps, types and swipes like a person in any real app, with no PC, ADB or cloud VM required.
 
 - **Agent:** long tasks are managed as a task tree; search-style tasks remember explored branches so the agent neither loops nor invents results. Guards hand payments, captchas and logins back to you, and only apps you have allowed are touched.
 - **Scripts:** actions the agent completed are turned into replayable scripts. You can also record a demonstration yourself, then replay, edit and compose scripts. Targets are matched by text, OCR, image features and screen signatures.
-- **Models:** presets for OpenAI, Anthropic, DeepSeek, Gemini, Qwen, Zhipu, Kimi, SiliconFlow and OpenRouter, any OpenAI-compatible endpoint, or fully offline GGUF models through embedded llama.cpp.
+- **Models:** presets for OpenAI, Anthropic, DeepSeek, Gemini, Qwen, Zhipu, Kimi, SiliconFlow and OpenRouter, any OpenAI-compatible endpoint, and optional llama.cpp integration for custom builds.
 - **Voice and memory:** a call-style voice mode with on-device STT, TTS and echo suppression; a memory library fed by documents and OCR.
 - **Privacy vault and local security:** AES-256-GCM with a non-exportable Android Keystore key (StrongBox/TEE); the model only sees placeholders; local rules, not the model, decide which field a value may go into, and writing into another app needs your approval on screen.
 - **Rule-based helpers with no LLM:** saving personal data from one spoken sentence, setting up a model provider from a pasted key, verification-code autofill, splash-ad skipping and on-device speech recognition all run on fixed rules on the phone.
-- **Desktop agents:** GoBal is also an MCP server for Claude Code / Codex, and an end-to-end-encrypted [Paseo](https://github.com/getpaseo/paseo) client.
+- **Desktop agents:** WideHarnessGO is also an MCP server for Claude Code / Codex, and an end-to-end-encrypted [Paseo](https://github.com/getpaseo/paseo) client.
 
-Build with JDK 17: `git clone --recurse-submodules https://github.com/4ward2/WideHarnessGO.git`, run `python scripts/fetch_sherpa_onnx.py`, then `./gradlew assembleDebug`. Requires Android 10+.
+[Download a signed APK](https://github.com/4ward2/WideHarnessGO/releases/tag/v0.1.0) for Android 10 or later. Choose FOSS for devices without Google Play services or GMS for Google location and geofencing. The launcher still shows GoBal or 狗宝. The v0.1.0 APKs omit the GGUF runtime and the in-app wireless ADB pairing library.
 
-GoBal is MIT-licensed. Its MCP server and accessibility foundation are derived from [Android Remote Control MCP](https://github.com/danielealbano/android-remote-control-mcp) by Daniele Salvatore Albano (MIT); that copyright notice is kept in LICENSE.md.
+To build from source, clone with submodules, run `python3 scripts/fetch_sherpa_onnx.py`, then run `make build` or `make build-foss`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the toolchain.
+
+WideHarnessGO is MIT-licensed. Its MCP server and accessibility foundation are derived from [Android Remote Control MCP](https://github.com/danielealbano/android-remote-control-mcp) by Daniele Salvatore Albano. The original copyright notice is preserved in LICENSE.md.
