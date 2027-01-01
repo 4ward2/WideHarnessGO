@@ -1,0 +1,161 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:ChatHttpServer.kt$ChatHttpServer$override fun serve(session: IHTTPSession): Response</ID>
+    <ID>CyclomaticComplexMethod:ProviderIntentParser.kt$ProviderIntentParser$private fun draftOf( named: ProviderPreset?, key: FoundKey?, url: String?, ): ProviderDraft</ID>
+    <ID>CyclomaticComplexMethod:SkillText.kt$SkillText$fun describe( step: SkillStep, appName: (String) -&gt; String? = { null }, ): String</ID>
+    <ID>CyclomaticComplexMethod:VoskSpeechClient.kt$VoskSpeechClient$private fun transcribe( recorder: AudioRecord, bufSize: Int, session: Session, ): String</ID>
+    <ID>LongMethod:VoskSpeechClient.kt$VoskSpeechClient$private fun transcribe( recorder: AudioRecord, bufSize: Int, session: Session, ): String</ID>
+    <ID>LongParameterList:ImageMatcher.kt$ImageMatcher$( screen: ByteArray, screenWidth: Int, screenHeight: Int, template: ByteArray, templateWidth: Int, templateHeight: Int, )</ID>
+    <ID>LoopWithTooManyJumpStatements:CallSpeaker.kt$CallSpeaker$for</ID>
+    <ID>LoopWithTooManyJumpStatements:ChatHttpServer.kt$ChatHttpServer$while</ID>
+    <ID>LoopWithTooManyJumpStatements:VoskSpeechClient.kt$VoskSpeechClient$while</ID>
+    <ID>MagicNumber:ApiUrls.kt$ApiUrls$3</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer$1000</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer$120</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer$124</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer$250</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer$300</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer$40</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer$400</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer$45</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer$5</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer.Companion$124</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer.Companion$127</ID>
+    <ID>MagicNumber:ChatHttpServer.kt$ChatHttpServer.Companion$5_000</ID>
+    <ID>MagicNumber:EventDispatcherImpl.kt$EventDispatcherImpl.Companion$1_000L</ID>
+    <ID>MagicNumber:EventDispatcherImpl.kt$EventDispatcherImpl.Companion$3</ID>
+    <ID>MagicNumber:EventDispatcherImpl.kt$EventDispatcherImpl.Companion$8_000L</ID>
+    <ID>MagicNumber:GgufHeader.kt$GgufHeader$4</ID>
+    <ID>MagicNumber:GgufHeader.kt$GgufHeader$8</ID>
+    <ID>MagicNumber:PhoneMcpChatLogic.kt$PhoneMcpChatLogic$220</ID>
+    <ID>MagicNumber:PhoneMcpLoopbackClient.kt$PhoneMcpLoopbackClient$200</ID>
+    <ID>MagicNumber:PhoneMcpLoopbackClient.kt$PhoneMcpLoopbackClient$399</ID>
+    <ID>MagicNumber:VoiceWakeActivity.kt$VoiceWakeActivity$27</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.0035f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.0090f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.10f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.12f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.16f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.18f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.20f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.28f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.32f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.34f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.38f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.44f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.5f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.60f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.72f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.74f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$0.82f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$1.3f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$1.5f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$1.7f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$2.6f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$3</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$4.2f</ID>
+    <ID>MagicNumber:VoiceWakeLogic.kt$VoiceWakeLogic$8f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.004f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.006f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.016f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.05f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.085f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.09f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.18f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.32f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.34f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.45f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.58f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0.66f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0x59000B14</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0x88E7F1F6</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0x8A000A12</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0x99E7F1F6</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xD9000A12</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xE6000A12</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xFF32B7F0</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xFF3BE0C8</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xFF4C8DFF</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xFF9B5CFF</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xFFE8564E</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xFFF2F7FA</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xFFFF5CA8</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xFFFF6B5C</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xFFFF8A5C</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$0xFFFF9A6B</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$1_000_000_000f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$3.4f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$800</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$8f</ID>
+    <ID>MagicNumber:VoiceWakeScreen.kt$9.0f</ID>
+    <ID>MagicNumber:VoskSpeechClient.kt$VoskSpeechClient$0xff</ID>
+    <ID>MagicNumber:VoskSpeechClient.kt$VoskSpeechClient$1000</ID>
+    <ID>MagicNumber:VoskSpeechClient.kt$VoskSpeechClient$3</ID>
+    <ID>MagicNumber:VoskSpeechClient.kt$VoskSpeechClient$4</ID>
+    <ID>MagicNumber:VoskSpeechClient.kt$VoskSpeechClient$5</ID>
+    <ID>MagicNumber:VoskSpeechClient.kt$VoskSpeechClient$8</ID>
+    <ID>MagicNumber:VoskSpeechClient.kt$VoskSpeechClient$80</ID>
+    <ID>MaxLineLength:ApiUrls.kt$ApiUrls$fun hostOf(url: String): String?</ID>
+    <ID>MaxLineLength:ApiUrls.kt$ApiUrls$listOf(".svg", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".css", ".js", ".mjs", ".woff", ".woff2", ".ttf", ".pdf", ".mp4")</ID>
+    <ID>MaxLineLength:ApiUrls.kt$ApiUrls$listOf("cdn", "cloudfront", "fonts.", "googletagmanager", "analytics", "github.com", "gitee.com", "npmjs", "pypi.org", "youtube")</ID>
+    <ID>MaxLineLength:CallAudio.kt$CallAudio$get() = max(AudioRecord.getMinBufferSize(RECORD_RATE, CHANNEL_IN, ENCODING), RECORD_RATE / FRAMES_PER_SECOND) / 2</ID>
+    <ID>MaxLineLength:CallSession.kt$CallSession$runCatching { backend.gateway.chatStream(messages, choice) { delta -&gt; splitter.feed(delta).forEach(speaker::enqueue) } }</ID>
+    <ID>MaxLineLength:CameraFrames.kt$CameraFrames$fun selector(): CameraSelector</ID>
+    <ID>MaxLineLength:DocsApiFinder.kt$DocsApiFinder$.</ID>
+    <ID>MaxLineLength:DocsApiFinderTest.kt$DocsApiFinderTest$assertEquals("https://api.commandcode.ai/provider/v1", ApiUrls.baseOf("https://api.commandcode.ai/provider/v1/chat/completions"))</ID>
+    <ID>MaxLineLength:DocsApiFinderTest.kt$DocsApiFinderTest$assertEquals(listOf(ApiCandidate("https://api.commandcode.ai/provider/v1", ProviderKind.OPENAI)), finding.candidates)</ID>
+    <ID>MaxLineLength:DocsApiFinderTest.kt$DocsApiFinderTest$val finding = DocsApiFinder.find("https://example.com", "&lt;title&gt;Example&lt;/title&gt;&lt;a href=\"https://example.com/about\"&gt;")</ID>
+    <ID>MaxLineLength:ModelHub.kt$ModelLinks$private fun hubOfHost(host: String): ModelHub</ID>
+    <ID>MaxLineLength:PhoneMcpChatLogic.kt$PhoneMcpChatLogic$return if (id.isNotBlank()) id else "i$index-${bubble.role}-${bubble.content.hashCode()}-${bubble.content.length}"</ID>
+    <ID>MaxLineLength:PhoneMcpChatLogicTest.kt$PhoneMcpChatLogicTest$PhoneMcpChatLogic.parseVoskError("""{"status":0,"result":{"hypotheses":[{"transcript":"a"}],"final":true}}""")</ID>
+    <ID>MaxLineLength:ProviderPresets.kt$ProviderPresets$ProviderPreset("minimax", "MiniMax", OPENAI, "https://api.minimaxi.com/v1", listOf("minimax"), listOf("海螺"))</ID>
+    <ID>MaxLineLength:RecordingFeaturesTest.kt$RecordingFeaturesTest.Agent$steps = listOf(SkillStep.Launch("com.android.settings"), SkillStep.Tap(NodeSelector("搜索设置")), SkillStep.Back)</ID>
+    <ID>MaxLineLength:RecordingFeaturesTest.kt$RecordingFeaturesTest.Images$private fun pattern(): ByteArray</ID>
+    <ID>MaxLineLength:RecordingFeaturesTest.kt$RecordingFeaturesTest.Pause$assertEquals(listOf("launch", "verify", "tap"), steps.map { it::class.simpleName!!.lowercase().replace("skillstep", "") })</ID>
+    <ID>MaxLineLength:RecordingFeaturesTest.kt$RecordingFeaturesTest.Picks$)</ID>
+    <ID>MaxLineLength:RecordingFeaturesTest.kt$RecordingFeaturesTest.Picks$assertEquals(listOf(SkillStep.Tap(NodeSelector("1km", TextMatch.CONTAINS), scroll = false, ocr = true)), text.steps)</ID>
+    <ID>MaxLineLength:RepoFiles.kt$RepoFiles$.</ID>
+    <ID>MaxLineLength:RepoFiles.kt$RepoFiles$private</ID>
+    <ID>MaxLineLength:SkillParams.kt$SkillParams$is SkillStep.Scroll, SkillStep.Back, is SkillStep.HandOver, is SkillStep.Collect, is SkillStep.Image -&gt; emptyList()</ID>
+    <ID>MaxLineLength:SkillParams.kt$SkillParams$is SkillStep.Scroll, SkillStep.Back, is SkillStep.HandOver, is SkillStep.Collect, is SkillStep.Image -&gt; step</ID>
+    <ID>MaxLineLength:SkillRules.kt$SkillValidator$step.templateWidth !in 1..ImageMatcher.MAX_SIDE || step.templateHeight !in 1..ImageMatcher.MAX_SIDE -&gt; "图片模板尺寸不对"</ID>
+    <ID>MaxLineLength:TaskJournal.kt$TaskArchive$fun</ID>
+    <ID>MaxLineLength:TtsEngine.kt$TtsEngine$engine</ID>
+    <ID>MaxLineLength:TtsEngine.kt$TtsEngine$val target = File(context.getExternalFilesDir(null) ?: context.filesDir, MODEL_SUBDIR).apply { mkdirs() }</ID>
+    <ID>MaxLineLength:VoskSpeechClient.kt$VoskSpeechClient$if</ID>
+    <ID>MaxLineLength:WebPages.kt$UrlConnectionWebPages$require(current.startsWith("http://") || current.startsWith("https://")) { "unsupported redirect" }</ID>
+    <ID>MaxLineLength:WebPages.kt$UrlConnectionWebPages$val body = (if (code &gt;= HTTP_ERROR) conn.errorStream else conn.inputStream)?.use { read(it) } ?: ByteArray(0)</ID>
+    <ID>NestedBlockDepth:GgufHeader.kt$GgufHeader$private fun readKeys(buf: ByteBuffer): Map&lt;String, Any&gt;?</ID>
+    <ID>NestedBlockDepth:TtsEngine.kt$TtsEngine$private fun fetch( url: String, into: File, onPart: (Float) -&gt; Unit, )</ID>
+    <ID>NestedBlockDepth:VoskSpeechClient.kt$VoskSpeechClient$private fun transcribe( recorder: AudioRecord, bufSize: Int, session: Session, ): String</ID>
+    <ID>ReturnCount:BluetoothEventListener.kt$BluetoothEventListener$private fun handleIntent(intent: Intent)</ID>
+    <ID>ReturnCount:ChatHttpServer.kt$ChatHttpServer$private fun handleChat(session: IHTTPSession): Response</ID>
+    <ID>ReturnCount:ChatHttpServer.kt$ChatHttpServer$private fun handleSttEnsure(session: IHTTPSession): Response</ID>
+    <ID>ReturnCount:ChatHttpServer.kt$ChatHttpServer$private fun handleWake(session: IHTTPSession): Response</ID>
+    <ID>ReturnCount:ChatHttpServer.kt$ChatHttpServer$private fun readBodyBytes(session: IHTTPSession): ByteArray</ID>
+    <ID>ReturnCount:EchoFilter.kt$EchoFilter$fun isEcho( heard: HeardSegment, spoken: List&lt;SpokenSpan&gt;, ): Boolean</ID>
+    <ID>ReturnCount:GgufHeader.kt$GgufInfo$fun kvCacheBytes(context: Int): Long?</ID>
+    <ID>ReturnCount:ImageMatcher.kt$ImageMatcher$fun find( screen: ByteArray, screenWidth: Int, screenHeight: Int, template: ByteArray, templateWidth: Int, templateHeight: Int, ): Match?</ID>
+    <ID>ReturnCount:ModelHub.kt$ModelLinks$fun parse( text: String, chosen: ModelHub, ): ModelLink?</ID>
+    <ID>ReturnCount:ModelHub.kt$ModelLinks$private fun fromSegments( hub: ModelHub, segments: List&lt;String&gt;, ): ModelLink?</ID>
+    <ID>ReturnCount:PhoneMcpChatLogic.kt$PhoneMcpChatLogic$fun parseVoskMessage(text: String): VoskHypothesis?</ID>
+    <ID>ReturnCount:SttStream.kt$SttStream$private fun timesOf(word: JsonObject): Pair&lt;Double, Double&gt;?</ID>
+    <ID>ReturnCount:SttStream.kt$SttStream.&lt;no name provided&gt;$override fun onMessage( webSocket: WebSocket, text: String, )</ID>
+    <ID>ReturnCount:TurnController.kt$TurnController$fun onTick(nowMs: Long): TurnAction</ID>
+    <ID>ReturnCount:VoiceWakeActivity.kt$VoiceWakeActivity$private fun shouldDelegateToOverlay(): Boolean</ID>
+    <ID>ReturnCount:VoiceWakeLogic.kt$VoiceWakeLogic$fun pointOnPerimeter( width: Float, height: Float, s: Float, ): Pair&lt;Float, Float&gt;</ID>
+    <ID>ReturnCount:WifiEventListener.kt$WifiEventListener$private fun normalizeSsid(raw: String?): String?</ID>
+    <ID>ReturnCount:WifiEventListener.kt$WifiEventListener$private fun onWifiAssociated(wifiInfo: WifiInfo? = null)</ID>
+    <ID>SpreadOperator:CameraFrames.kt$(owner, frames.selector(), *frames.useCases())</ID>
+    <ID>TooGenericExceptionCaught:ChatHttpServer.kt$ChatHttpServer$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ChatHttpServer.kt$ChatHttpServer.Companion$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ChatHttpService.kt$ChatHttpService$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WifiEventListener.kt$WifiEventListener$e: Exception</ID>
+    <ID>TooManyFunctions:AndroidSkillDevice.kt$AndroidSkillDevice : SkillDevice</ID>
+    <ID>TooManyFunctions:CallSession.kt$CallSession : SttEventsSpeakerEvents</ID>
+    <ID>TooManyFunctions:PhoneMcpChatLogic.kt$PhoneMcpChatLogic</ID>
+    <ID>TooManyFunctions:WifiEventListener.kt$WifiEventListener</ID>
+  </CurrentIssues>
+</SmellBaseline>

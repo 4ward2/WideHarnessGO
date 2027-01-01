@@ -21,6 +21,7 @@ object PhoneMcpChatLogic {
 
     private val COMPUTER_WORDS = listOf("电脑", "配对", "口令", "加密传输")
 
+    @Suppress("CyclomaticComplexMethod")
     fun formatChatError(raw: String): String {
         val t = raw.trim()
         val lower = t.lowercase()
