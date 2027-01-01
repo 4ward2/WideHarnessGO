@@ -9,6 +9,7 @@ import com.danielealbano.androidremotecontrolmcp.services.remote.PendingPermissi
 import com.danielealbano.androidremotecontrolmcp.services.remote.PermissionReply
 import com.danielealbano.androidremotecontrolmcp.services.remote.RemoteChats
 import com.danielealbano.androidremotecontrolmcp.services.remote.RemoteContact
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -95,8 +96,14 @@ internal class RemoteChatSync(
             ui.update { it.remoteIf(contact, unbound) }
             return
         }
-        status.collect { now ->
-            ui.update { it.remoteIf(contact) { view -> view.copy(link = now.state, line = RemoteLines.of(now)) } }
+        try {
+            status.collect { now ->
+                ui.update { it.remoteIf(contact) { view -> view.copy(link = now.state, line = RemoteLines.of(now)) } }
+            }
+        } catch (stopped: CancellationException) {
+            throw stopped
+        } catch (_: Throwable) {
+            ui.update { it.remoteIf(contact) { view -> view.copy(link = LinkState.REJECTED, line = RemoteLines.UNBOUND) } }
         }
     }
 
