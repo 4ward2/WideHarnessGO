@@ -14,7 +14,6 @@ import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import org.osmdroid.config.Configuration
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -40,7 +39,6 @@ class McpApplication : Application() {
         // on a background coroutine (non-blocking — must never stall onCreate). No-op in foss.
         runFlavorStartupMigrations(this)
         createNotificationChannels()
-        configureOsmdroid()
         appIconCache.preload()
         // Keeps the paired computers and message channels connected; does nothing when there are none.
         linkCenter.start(this)
@@ -51,13 +49,6 @@ class McpApplication : Application() {
         // promptly at startup (idempotent; the server start path also guarantees it via getServerConfig()).
         CoroutineScope(Dispatchers.IO).launch { settingsRepository.ensureAuthModelMigrated() }
         Log.i(TAG, "Application initialized, notification channels created")
-    }
-
-    private fun configureOsmdroid() {
-        val osmConfig = Configuration.getInstance()
-        osmConfig.userAgentValue = packageName
-        osmConfig.osmdroidBasePath = filesDir
-        osmConfig.osmdroidTileCache = cacheDir.resolve("osmdroid")
     }
 
     private fun createNotificationChannels() {

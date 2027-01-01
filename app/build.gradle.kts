@@ -221,6 +221,16 @@ android {
         create("foss") { dimension = "distribution" }
     }
 
+    // Opt in to an additional phone APK without changing the default CI artifact names.
+    splits {
+        abi {
+            isEnable = providers.gradleProperty("splitApks").orNull.toBoolean()
+            reset()
+            include("arm64-v8a")
+            isUniversalApk = true
+        }
+    }
+
     // Release signing configuration (optional, uses keystore.properties if present)
     val keystorePropertiesFile = rootProject.file("keystore.properties")
     if (keystorePropertiesFile.exists()) {
@@ -277,6 +287,10 @@ android {
     }
 
     packaging {
+        // Compress DEX in distributed APKs. Android can extract it at install time.
+        dex {
+            useLegacyPackaging = true
+        }
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
             excludes += "/META-INF/INDEX.LIST"
@@ -286,6 +300,9 @@ android {
         }
         jniLibs {
             useLegacyPackaging = true
+            // Speech recognition and synthesis both use sherpa-onnx-jni with libonnxruntime.
+            // Neither uses the standalone C or C++ bindings bundled in the AAR.
+            excludes += setOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
         }
     }
 }
@@ -333,11 +350,9 @@ dependencies {
     implementation(libs.camerax.view)
     implementation(libs.zxing.core)
 
-    // Google Play Services (gms flavor only — excluded from the foss/F-Droid build)
+    // Google location and the geofence map only exist in the GMS flavor.
     "gmsImplementation"(libs.play.services.location)
-
-    // OpenStreetMap
-    implementation(libs.osmdroid)
+    "gmsImplementation"(libs.osmdroid)
 
     // Ktor Server
     implementation(libs.ktor.server.core)

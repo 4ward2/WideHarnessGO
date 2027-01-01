@@ -65,6 +65,7 @@ import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.GeofenceSettingsV
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
@@ -274,6 +275,11 @@ fun GeofenceMapScreen(
             Box(modifier = Modifier.weight(1f).clipToBounds()) {
                 AndroidView(
                     factory = { ctx ->
+                        Configuration.getInstance().apply {
+                            userAgentValue = ctx.packageName
+                            osmdroidBasePath = ctx.filesDir
+                            osmdroidTileCache = ctx.cacheDir.resolve("osmdroid")
+                        }
                         MapView(ctx).apply {
                             setTileSource(TileSourceFactory.MAPNIK)
                             setMultiTouchControls(true)

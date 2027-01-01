@@ -35,28 +35,12 @@ class LocalSttModel
         private var recognizer: OnlineRecognizer? = null
 
         /** Where the model is looked for: external files first (adb-pushable), then internal. */
-        fun modelDir(): File? =
-            listOfNotNull(context.getExternalFilesDir(null), context.filesDir)
-                .map { File(it, MODEL_SUBDIR) }
-                .firstOrNull { dir -> MODEL_FILES.all { (name, _) -> File(dir, name).length() > 0 } }
+        fun modelDir(): File? = downloads.modelDir(context)
 
         fun installed(): Boolean = recognizer != null || modelDir() != null
 
         /** Downloads the model files from the mirror, reporting 0..1 progress; no-op when present. */
-        fun download(onProgress: (Float) -> Unit): Result<Unit> =
-            runCatching {
-                if (modelDir() != null) return@runCatching
-                val root = context.getExternalFilesDir(null) ?: context.filesDir
-                val target = File(root, MODEL_SUBDIR).apply { mkdirs() }
-                val count = MODEL_FILES.size
-                MODEL_FILES.forEachIndexed { index, (name, remote) ->
-                    val file = File(target, name)
-                    if (file.length() == 0L) {
-                        ModelDownloads.fetch("$MIRROR/$remote", file) { part -> onProgress((index + part) / count) }
-                    }
-                }
-                onProgress(1f)
-            }
+        fun download(onProgress: (Float) -> Unit): Result<Unit> = downloads.download(context, onProgress)
 
         /** The loaded recogniser (loading takes well under a second); shared by every listener. */
         @Synchronized
@@ -107,12 +91,16 @@ class LocalSttModel
             private const val MAX_UTTERANCE_S = 20f
             private const val MIRROR =
                 "https://hf-mirror.com/csukuangfj/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23/resolve/main"
-            private val MODEL_FILES =
-                listOf(
-                    ENCODER to "encoder-epoch-99-avg-1.int8.onnx",
-                    DECODER to "decoder-epoch-99-avg-1.int8.onnx",
-                    JOINER to "joiner-epoch-99-avg-1.int8.onnx",
-                    TOKENS to "tokens.txt",
+            private val downloads =
+                ModelDownloads(
+                    MODEL_SUBDIR,
+                    MIRROR,
+                    listOf(
+                        SpeechModelFile(ENCODER, "encoder-epoch-99-avg-1.int8.onnx"),
+                        SpeechModelFile(DECODER, "decoder-epoch-99-avg-1.int8.onnx"),
+                        SpeechModelFile(JOINER, "joiner-epoch-99-avg-1.int8.onnx"),
+                        SpeechModelFile(TOKENS),
+                    ),
                 )
         }
     }

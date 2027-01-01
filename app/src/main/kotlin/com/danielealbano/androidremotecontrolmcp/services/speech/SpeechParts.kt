@@ -1,11 +1,14 @@
 package com.danielealbano.androidremotecontrolmcp.services.speech
 
+import android.content.Context
 import java.io.File
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.net.URL
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import kotlin.math.abs
 
 /** Whether something on this phone is listening on a port (the recogniser of rooted setups). */
@@ -91,8 +94,46 @@ class SilenceTracker(
     }
 }
 
-/** Fetching a model file with progress; the part-file is only renamed once it is complete. */
-object ModelDownloads {
+internal class SpeechModelFile(
+    val name: String,
+    val remote: String = name,
+    private val minBytes: Long = 1L,
+    val optional: Boolean = false,
+) {
+    fun valid(file: File): Boolean = file.isFile && file.length() >= minBytes
+}
+
+/** Speech recognition and synthesis use the same external-first lookup and per-file downloads. */
+internal class ModelDownloads(
+    private val subdir: String,
+    private val mirror: String,
+    private val files: List<SpeechModelFile>,
+    private val open: (String) -> HttpURLConnection = { URL(it).openConnection() as HttpURLConnection },
+) {
+    fun modelDir(context: Context): File? =
+        listOfNotNull(context.getExternalFilesDir(null), context.filesDir)
+            .map { File(it, subdir) }
+            .firstOrNull { dir -> files.all { it.optional || it.valid(File(dir, it.name)) } }
+
+    // A call and the message reader can request the same voice at the same time.
+    @Synchronized
+    fun download(
+        context: Context,
+        onProgress: (Float) -> Unit,
+    ): Result<Unit> =
+        runCatching {
+            if (modelDir(context) != null) return@runCatching
+            val dir = File(context.getExternalFilesDir(null) ?: context.filesDir, subdir)
+            check(dir.isDirectory || dir.mkdirs()) { "无法创建语音模型目录" }
+            files.forEachIndexed { index, spec ->
+                val file = File(dir, spec.name)
+                if (!spec.valid(file)) {
+                    fetch(spec, file) { part -> onProgress((index + part) / files.size) }
+                }
+                onProgress((index + 1f) / files.size)
+            }
+        }
+
     private fun copy(
         input: InputStream,
         into: File,
@@ -106,35 +147,39 @@ object ModelDownloads {
             while (n >= 0) {
                 out.write(buffer, 0, n)
                 done += n
-                if (total > 0) onPart(done.toFloat() / total)
+                if (done < total) onPart(done.toFloat() / total)
                 n = input.read(buffer)
             }
         }
     }
 
-    private const val CONNECT_MS = 20_000
-    private const val READ_MS = 60_000
-    private const val BUFFER = 64 * 1024
-    private const val HTTP_OK = 200
-    private const val HTTP_OK_LAST = 299
-
-    fun fetch(
-        url: String,
+    private fun fetch(
+        spec: SpeechModelFile,
         into: File,
         onPart: (Float) -> Unit,
     ) {
-        val conn = URL(url).openConnection() as HttpURLConnection
+        val conn = open("$mirror/${spec.remote}")
+        val part = File(into.path + ".part")
         try {
             conn.connectTimeout = CONNECT_MS
             conn.readTimeout = READ_MS
             conn.instanceFollowRedirects = true
-            check(conn.responseCode in HTTP_OK..HTTP_OK_LAST) { "下载失败 HTTP ${conn.responseCode}" }
-            val total = conn.contentLengthLong.coerceAtLeast(0)
-            val part = File(into.path + ".part")
+            val code = conn.responseCode
+            if (spec.optional && code == HttpURLConnection.HTTP_NOT_FOUND) return
+            check(code == HttpURLConnection.HTTP_OK) { "下载失败 HTTP $code" }
+            val total = conn.contentLengthLong
             conn.inputStream.use { input -> copy(input, part, total, onPart) }
-            check(part.renameTo(into)) { "无法写入 ${into.name}" }
+            check(spec.valid(part) && (total < 0 || part.length() == total)) { "下载不完整：${into.name}" }
+            Files.move(part.toPath(), into.toPath(), StandardCopyOption.REPLACE_EXISTING)
         } finally {
             conn.disconnect()
+            part.delete()
         }
+    }
+
+    private companion object {
+        const val CONNECT_MS = 20_000
+        const val READ_MS = 60_000
+        const val BUFFER = 64 * 1024
     }
 }
