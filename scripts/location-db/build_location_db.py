@@ -25,6 +25,7 @@ import gzip
 import io
 import ipaddress
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -38,18 +39,33 @@ def _default_month() -> str:
 
 
 def _download(month: str, dest: Path) -> Path:
-    url = DBIP_URL.format(month=month)
-    if dest.exists():
-        print(f"using cached {dest} ({dest.stat().st_size:,} bytes)")
-        return dest
-    print(f"downloading {url} ...")
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    # DB-IP rejects the default urllib user-agent (403), so present a browser-like one.
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (location-db build)"})
-    with urllib.request.urlopen(req) as resp, open(dest, "wb") as f:  # noqa: S310 (trusted host)
-        f.write(resp.read())
-    print(f"saved {dest} ({dest.stat().st_size:,} bytes)")
-    return dest
+    year, month_number = (int(part) for part in month.split("-"))
+    for offset in range(13):
+        candidate = f"{year:04d}-{month_number:02d}"
+        candidate_dest = dest.parent / f"dbip-city-lite-{candidate}.csv.gz"
+        url = DBIP_URL.format(month=candidate)
+        if candidate_dest.exists():
+            print(f"using cached {candidate_dest} ({candidate_dest.stat().st_size:,} bytes)")
+            return candidate_dest
+        print(f"downloading {url} ...")
+        candidate_dest.parent.mkdir(parents=True, exist_ok=True)
+        # DB-IP rejects the default urllib user-agent (403), so present a browser-like one.
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (location-db build)"})
+        try:
+            with urllib.request.urlopen(req) as resp, open(candidate_dest, "wb") as f:  # noqa: S310 (trusted host)
+                f.write(resp.read())
+        except urllib.error.HTTPError as error:
+            if error.code != 404 or offset == 12:
+                raise
+            print(f"{candidate} is not published yet, trying the previous month")
+            month_number -= 1
+            if month_number == 0:
+                year -= 1
+                month_number = 12
+            continue
+        print(f"saved {candidate_dest} ({candidate_dest.stat().st_size:,} bytes)")
+        return candidate_dest
+    raise RuntimeError(f"could not download a DB-IP City Lite archive near {month}")
 
 
 def _open_csv(path: Path) -> io.TextIOBase:
