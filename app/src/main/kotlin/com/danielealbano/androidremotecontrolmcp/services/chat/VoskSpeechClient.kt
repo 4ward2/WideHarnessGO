@@ -43,7 +43,8 @@ class VoskSpeechClient
         private val local: LocalSpeechClient,
     ) {
         private val http =
-            OkHttpClient.Builder()
+            OkHttpClient
+                .Builder()
                 .connectTimeout(5, TimeUnit.SECONDS)
                 .readTimeout(0, TimeUnit.MILLISECONDS)
                 .build()

@@ -97,15 +97,41 @@ class ActionRecorder
             args: JsonObject?,
         ): Planned =
             when (tool) {
-                "click_node", "tap_node" -> tapNode(args.stringArg("node_id"))
-                "tap" -> tapAt(args.floatArg("x"), args.floatArg("y"))
-                TextTapTools.TOOL_NAME -> args.stringArg("text")?.trim()?.takeIf { it.isNotEmpty() }
-                    ?.let { Planned.TextTap(it) } ?: Planned.Nothing
-                "type_append_text", "type_insert_text" -> typing(args.stringArg("node_id"), args.stringArg("text"))
-                "type_replace_text" -> typing(args.stringArg("node_id"), null)
-                "type_clear_text" -> typing(args.stringArg("node_id"), "")
-                "press_home", "press_recents", "open_notifications", "open_quick_settings" -> leavesApp(tool)
-                else -> ToolStepMapping.plan(tool, args)
+                "click_node", "tap_node" -> {
+                    tapNode(args.stringArg("node_id"))
+                }
+
+                "tap" -> {
+                    tapAt(args.floatArg("x"), args.floatArg("y"))
+                }
+
+                TextTapTools.TOOL_NAME -> {
+                    args
+                        .stringArg("text")
+                        ?.trim()
+                        ?.takeIf { it.isNotEmpty() }
+                        ?.let { Planned.TextTap(it) } ?: Planned.Nothing
+                }
+
+                "type_append_text", "type_insert_text" -> {
+                    typing(args.stringArg("node_id"), args.stringArg("text"))
+                }
+
+                "type_replace_text" -> {
+                    typing(args.stringArg("node_id"), null)
+                }
+
+                "type_clear_text" -> {
+                    typing(args.stringArg("node_id"), "")
+                }
+
+                "press_home", "press_recents", "open_notifications", "open_quick_settings" -> {
+                    leavesApp(tool)
+                }
+
+                else -> {
+                    ToolStepMapping.plan(tool, args)
+                }
             }
 
         private fun apply(

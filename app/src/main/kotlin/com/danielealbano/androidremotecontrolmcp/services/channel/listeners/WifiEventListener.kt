@@ -145,10 +145,12 @@ class WifiEventListener(
                         } ?: return
                     when (info.detailedState) {
                         NetworkInfo.DetailedState.CONNECTED -> onWifiAssociated()
+
                         NetworkInfo.DetailedState.DISCONNECTED,
                         NetworkInfo.DetailedState.FAILED,
                         NetworkInfo.DetailedState.IDLE,
                         -> onWifiDisassociated()
+
                         else -> Unit
                     }
                 }

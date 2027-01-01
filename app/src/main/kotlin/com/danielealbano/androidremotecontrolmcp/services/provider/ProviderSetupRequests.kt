@@ -20,13 +20,6 @@ import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Where a sentence about a model service waits for the user's "保存", whichever input it came
- * from. Holding it here keeps the key out of intents, chat history and anything sent to a model.
- * Network calls: the service's documentation page when a link was given (read without the key),
- * and the service's own model list, made with the key only at addresses that page's company owns.
- */
-
 /** One run of the key check: the address that answered (or the last one tried) and its result. */
 private data class CheckAttempt(
     val draft: ProviderDraft,
@@ -38,6 +31,12 @@ private const val HTTP_OK_FIRST = 200
 private const val HTTP_OK_LAST = 299
 private val HTTP_OK = HTTP_OK_FIRST..HTTP_OK_LAST
 
+/**
+ * Where a sentence about a model service waits for the user's "保存", whichever input it came
+ * from. Holding it here keeps the key out of intents, chat history and anything sent to a model.
+ * Network calls: the service's documentation page when a link was given (read without the key),
+ * and the service's own model list, made with the key only at addresses that page's company owns.
+ */
 @Singleton
 class ProviderSetupRequests
     @Inject

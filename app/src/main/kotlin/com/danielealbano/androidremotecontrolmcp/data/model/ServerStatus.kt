@@ -43,6 +43,5 @@ sealed class ServerStatus {
      * Skip while already running, starting, or stopping so the Server tab Stop
      * action is not immediately undone.
      */
-    fun shouldAutoStartMcp(): Boolean =
-        this is Stopped || this is Error
+    fun shouldAutoStartMcp(): Boolean = this is Stopped || this is Error
 }

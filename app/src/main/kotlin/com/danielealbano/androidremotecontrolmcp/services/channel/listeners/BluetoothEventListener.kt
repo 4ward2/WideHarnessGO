@@ -114,11 +114,15 @@ class BluetoothEventListener(
                     if (!cfg.notifyOnConnected) return
                     "connected"
                 }
+
                 BluetoothDevice.ACTION_ACL_DISCONNECTED -> {
                     if (!cfg.notifyOnDisconnected) return
                     "disconnected"
                 }
-                else -> return
+
+                else -> {
+                    return
+                }
             }
 
         scope.launch {

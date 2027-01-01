@@ -28,27 +28,58 @@ object PhoneMcpChatLogic {
         if (COMPUTER_WORDS.any { it in t }) return t
         return when {
             // A provider from 设置 → 服务商 answered with an HTTP error: show it as is, it is not provider.json.
-            t.startsWith("HTTP ") -> "服务商出错：${t.take(PROVIDER_ERROR_PREVIEW)}"
-            "503" in t || "10110" in t || "overload" in lower || "繁忙" in t || "engine busy" in lower ->
+            t.startsWith("HTTP ") -> {
+                "服务商出错：${t.take(PROVIDER_ERROR_PREVIEW)}"
+            }
+
+            "503" in t || "10110" in t || "overload" in lower || "繁忙" in t || "engine busy" in lower -> {
                 "模型服务繁忙，请稍后重试"
-            "wake su timeout" in lower || ("wake" in lower && "timeout" in lower) ->
+            }
+
+            "wake su timeout" in lower || ("wake" in lower && "timeout" in lower) -> {
                 "启动机上操控超时：请检查 Magisk 是否授权本 App root，并确认 NetHunter chroot 可用"
-            "timeout" in lower || "超时" in t ->
+            }
+
+            "timeout" in lower || "超时" in t -> {
                 "对话超时，请稍后重试"
-            "401" in t || "unauthorized" in lower || "api key" in lower || "未配置" in t ->
+            }
+
+            "401" in t || "unauthorized" in lower || "api key" in lower || "未配置" in t -> {
                 "机上 LLM 未配置：请检查 Magisk /data/adb/phonemcp-voice/provider.json"
-            "bad request" in lower || "http verb" in lower || "{}post" in lower ->
+            }
+
+            "bad request" in lower || "http verb" in lower || "{}post" in lower -> {
                 "本地对话服务请求异常，请重试"
-            t.isBlank() -> "对话失败"
-            else -> "对话失败：${t.take(220)}"
+            }
+
+            t.isBlank() -> {
+                "对话失败"
+            }
+
+            else -> {
+                "对话失败：${t.take(220)}"
+            }
         }
     }
 
-    fun newBubble(role: String, content: String): ChatBubble =
-        ChatBubble(role = role, content = content, id = java.util.UUID.randomUUID().toString())
+    fun newBubble(
+        role: String,
+        content: String,
+    ): ChatBubble =
+        ChatBubble(
+            role = role,
+            content = content,
+            id =
+                java.util.UUID
+                    .randomUUID()
+                    .toString(),
+        )
 
-    fun canSendDraft(draft: String, sending: Boolean, listening: Boolean): Boolean =
-        draft.isNotBlank() && !sending && !listening
+    fun canSendDraft(
+        draft: String,
+        sending: Boolean,
+        listening: Boolean,
+    ): Boolean = draft.isNotBlank() && !sending && !listening
 
     /**
      * Short UI-control commands should go to Magisk [agent_runner] via `/phonemcp/v1/wake`,
@@ -68,8 +99,10 @@ object PhoneMcpChatLogic {
         return t.isNotEmpty() && t.length <= MAX_CONTROL_LENGTH && !isQuestion && isCommand
     }
 
-    fun wakeRequestJson(text: String, source: String = "native-chat"): String =
-        """{"text":${quote(text)},"source":${quote(source)}}"""
+    fun wakeRequestJson(
+        text: String,
+        source: String = "native-chat",
+    ): String = """{"text":${quote(text)},"source":${quote(source)}}"""
 
     fun parseWakeResponse(body: String): WakeResult {
         val obj = parseObject(body) ?: return WakeResult(ok = false, error = body.take(220))
@@ -108,7 +141,10 @@ object PhoneMcpChatLogic {
         }
     }
 
-    fun lazyColumnKey(index: Int, bubble: ChatBubble): String {
+    fun lazyColumnKey(
+        index: Int,
+        bubble: ChatBubble,
+    ): String {
         val id = bubble.id
         return if (id.isNotBlank()) id else "i$index-${bubble.role}-${bubble.content.hashCode()}-${bubble.content.length}"
     }

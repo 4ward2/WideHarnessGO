@@ -12,7 +12,10 @@ import javax.inject.Singleton
 class PhoneMcpLoopbackClient
     @Inject
     constructor() {
-        fun chat(messages: List<Pair<String, String>>, timeoutS: Int = 45): ChatApiResult {
+        fun chat(
+            messages: List<Pair<String, String>>,
+            timeoutS: Int = 45,
+        ): ChatApiResult {
             val body = PhoneMcpChatLogic.chatRequestJson(messages, timeoutS)
             val raw =
                 http(
@@ -26,7 +29,10 @@ class PhoneMcpLoopbackClient
         }
 
         /** Launch Magisk agent_runner for a UI command (same path as voice wake). */
-        fun wake(text: String, source: String = "native-chat"): WakeResult {
+        fun wake(
+            text: String,
+            source: String = "native-chat",
+        ): WakeResult {
             val body = PhoneMcpChatLogic.wakeRequestJson(text, source)
             val raw =
                 http(
