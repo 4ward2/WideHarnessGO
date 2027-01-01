@@ -148,14 +148,21 @@ class FileCharacterRepositoryTest {
             now = 4_000L
             repo.setActive(a.id)
             assertEquals(listOf(a.id, c.id, b.id), repo.characters.value.map { it.id })
-            assertEquals(4_000L, repo.characters.value.first().selectedAt)
+            assertEquals(
+                4_000L,
+                repo.characters.value
+                    .first()
+                    .selectedAt,
+            )
 
             now = 5_000L
             repo.setActive(b.id)
             repo.setActive(null)
             assertEquals(listOf(b.id, a.id, c.id), repo.characters.value.map { it.id })
 
-            val again = repo().also { it.load() }
+            val again =
+                repo()
+                    .also { it.load() }
             assertEquals(listOf(b.id, a.id, c.id), again.characters.value.map { it.id })
             assertNull(again.activeId.value)
         }

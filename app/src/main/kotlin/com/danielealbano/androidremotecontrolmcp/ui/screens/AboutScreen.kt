@@ -56,9 +56,9 @@ import com.danielealbano.androidremotecontrolmcp.R
 import com.danielealbano.androidremotecontrolmcp.data.model.AppTier
 import com.danielealbano.androidremotecontrolmcp.ui.viewmodels.TierViewModel
 
-private const val GITHUB_URL = "https://github.com/4ward2/GoBal"
+private const val GITHUB_URL = "https://github.com/4ward2/WideHarnessGO"
 private const val LICENSE_URL = "https://github.com/danielealbano/android-remote-control-mcp/blob/main/LICENSE"
-private const val ISSUES_URL = "https://github.com/4ward2/GoBal/issues"
+private const val ISSUES_URL = "https://github.com/4ward2/WideHarnessGO/issues"
 private const val UPSTREAM_URL = "https://github.com/danielealbano/android-remote-control-mcp"
 private const val DBIP_URL = "https://db-ip.com"
 

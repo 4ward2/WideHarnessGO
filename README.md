@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/4ward2/GoBal/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/4ward2/GoBal/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/4ward2/WideHarnessGO/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/4ward2/WideHarnessGO/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE.md"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
   <img alt="Android 10+" src="https://img.shields.io/badge/Android-10%2B-3ddc84">
 </p>
@@ -109,15 +109,15 @@ flowchart LR
 
 ### 安装
 
-正式安装包会发布在 [Releases](https://github.com/4ward2/GoBal/releases)。在那之前，请按下面的步骤从源码构建。
+正式安装包会发布在 [Releases](https://github.com/4ward2/WideHarnessGO/releases)。在那之前，请按下面的步骤从源码构建。
 
 系统要求：Android 10（API 29）及以上。
 
 ### 从源码构建
 
 ```bash
-git clone --recurse-submodules https://github.com/4ward2/GoBal.git
-cd GoBal
+git clone --recurse-submodules https://github.com/4ward2/WideHarnessGO.git
+cd WideHarnessGO
 python scripts/fetch_sherpa_onnx.py   # 下载并校验固定版本的语音运行时
 ./gradlew assembleDebug
 ```
@@ -173,7 +173,7 @@ python scripts/fetch_sherpa_onnx.py   # 下载并校验固定版本的语音运�
 
 ## 项目状态
 
-狗宝处于早期开发阶段（0.1），接口和界面仍会调整。欢迎在 [Issues](https://github.com/4ward2/GoBal/issues) 反馈问题和想法。
+狗宝处于早期开发阶段（0.1），接口和界面仍会调整。欢迎在 [Issues](https://github.com/4ward2/WideHarnessGO/issues) 反馈问题和想法。
 
 ## 来源与许可
 
@@ -199,6 +199,6 @@ python scripts/fetch_sherpa_onnx.py   # 下载并校验固定版本的语音运�
 - **Rule-based helpers with no LLM:** saving personal data from one spoken sentence, setting up a model provider from a pasted key, verification-code autofill, splash-ad skipping and on-device speech recognition all run on fixed rules on the phone.
 - **Desktop agents:** GoBal is also an MCP server for Claude Code / Codex, and an end-to-end-encrypted [Paseo](https://github.com/getpaseo/paseo) client.
 
-Build with JDK 17: `git clone --recurse-submodules https://github.com/4ward2/GoBal.git`, run `python scripts/fetch_sherpa_onnx.py`, then `./gradlew assembleDebug`. Requires Android 10+.
+Build with JDK 17: `git clone --recurse-submodules https://github.com/4ward2/WideHarnessGO.git`, run `python scripts/fetch_sherpa_onnx.py`, then `./gradlew assembleDebug`. Requires Android 10+.
 
 GoBal is MIT-licensed. Its MCP server and accessibility foundation are derived from [Android Remote Control MCP](https://github.com/danielealbano/android-remote-control-mcp) by Daniele Salvatore Albano (MIT); that copyright notice is kept in LICENSE.md.
