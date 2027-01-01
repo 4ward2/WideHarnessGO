@@ -103,7 +103,11 @@ internal class RemoteChatSync(
         } catch (stopped: CancellationException) {
             throw stopped
         } catch (_: Throwable) {
-            ui.update { it.remoteIf(contact) { view -> view.copy(link = LinkState.REJECTED, line = RemoteLines.UNBOUND) } }
+            ui.update {
+                it.remoteIf(contact) { view ->
+                    view.copy(link = LinkState.REJECTED, line = RemoteLines.UNBOUND)
+                }
+            }
         }
     }
 
